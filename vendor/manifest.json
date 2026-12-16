@@ -1,0 +1,62 @@
+{
+  "versions": {
+    "@ffmpeg/ffmpeg": "0.12.15",
+    "@ffmpeg/core": "0.12.10"
+  },
+  "files": {
+    "vendor/ffmpeg/classes.js": {
+      "bytes": 9747,
+      "sha256": "7a829c898bdbc3a8806652a5502d9101178ce4e988a2c50b3abc1306ce4fc919"
+    },
+    "vendor/ffmpeg/const.js": {
+      "bytes": 1016,
+      "sha256": "9e3bc9dd84781c81daf459e2c46eeec815edac35089832681d9a9a0f383060d0"
+    },
+    "vendor/ffmpeg/errors.js": {
+      "bytes": 332,
+      "sha256": "619310d7ef5fe5fefa0a31927db862b7c291713cfef4d71753fa8aafd18f4db6"
+    },
+    "vendor/ffmpeg/index.js": {
+      "bytes": 58,
+      "sha256": "cad19572420f7ead17272082d9582ebaed7f2856e19875542f83daf8d25d3b5d"
+    },
+    "vendor/ffmpeg/types.js": {
+      "bytes": 295,
+      "sha256": "72f80e6fd44fcd18b55c9a0deb3bc70b9bb37480cf969045ca4521f5a11300f5"
+    },
+    "vendor/ffmpeg/utils.js": {
+      "bytes": 138,
+      "sha256": "8c2e0e16445f8d3a0acbb812f2c60541a92c88ed0bf9ffe96c52e7fb6c8b1d72"
+    },
+    "vendor/ffmpeg/worker.js": {
+      "bytes": 5085,
+      "sha256": "feff0ac937ea225e997e1fae997a74f8b8d572423a526da59eb56624b1f3cde7"
+    },
+    "vendor/ffmpeg-core/ffmpeg-core.js": {
+      "bytes": 111804,
+      "sha256": "67a48f11645f85439f3fde4f2119042c16b374b910206b7a7a24f342e28dcae3"
+    },
+    "vendor/ffmpeg-core/part-aa.bin": {
+      "bytes": 8388608,
+      "sha256": "a5059b9ecc08b0c9b6af9abb7a4b86f37869a79291998f21a6e8ea863a5656de"
+    },
+    "vendor/ffmpeg-core/part-ab.bin": {
+      "bytes": 8388608,
+      "sha256": "8e2e4feaef8a92bfb98bfd810dbc19cea25d4997ea8b0f38f987216a06fd4bcd"
+    },
+    "vendor/ffmpeg-core/part-ac.bin": {
+      "bytes": 8388608,
+      "sha256": "aa6d98c80a06ca7c59b8422c8e98a836a4ef3148b25343dedb04b8aef0334427"
+    },
+    "vendor/ffmpeg-core/part-ad.bin": {
+      "bytes": 7066595,
+      "sha256": "0483c8e4b5714fef3c0dbc371432088cfe32675fcb0f3d8b451027d96ed82ec7"
+    }
+  },
+  "reassembled": {
+    "vendor/ffmpeg-core/ffmpeg-core.wasm": {
+      "bytes": 32232419,
+      "sha256": "9f57947a5bd530d8f00c5b3f2cb2a3492faa7e5d823315342d6a8656d0a6b7b7"
+    }
+  }
+}
