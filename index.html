@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09080d">
+  <meta name="description" content="A private, mobile-first audio editor. Cut, clean up, equalize and compress audio entirely in your browser.">
+  <title>AudioEdit — Make room for the good stuff</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236b42c7'/%3E%3Cpath d='M15 27v10m8-18v26m9-33v40m9-33v26m8-18v10' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>
+    <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 16v5h16v-5"/></symbol>
+    <symbol id="i-start" viewBox="0 0 24 24"><path d="M5 5v14m14-14L8 12l11 7Z"/></symbol>
+    <symbol id="i-end" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4v16m10-16v16" stroke-width="4"/></symbol>
+    <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 13M8 16 21 3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Zm-4 9 3 3 5-6"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 10h10a6 6 0 0 1 0 12M4 10l5-5M4 10l5 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/></symbol>
+    <symbol id="i-eq" viewBox="0 0 24 24"><path d="M5 3v6m0 5v7M12 3v12m0 5v1M19 3v1m0 5v12M2 9h6m1 6h6m1-6h6"/></symbol>
+    <symbol id="i-compress" viewBox="0 0 24 24"><path d="M4 20 12 12l8-3M4 4h16M9 7l3 3 3-3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
+  </svg>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="AudioEdit home"><span class="brandmark"><svg><use href="#i-wave"/></svg></span><span>Audio<span class="brand-end">Edit</span><small>YOUR POCKET STUDIO</small></span></a>
+    <div class="header-actions">
+      <button class="icon-button theme-switch" id="theme-toggle" aria-label="Switch to light mode" title="Switch colour mode"><svg><use href="#i-sun"/></svg></button>
+      <button class="button secondary" id="import-button"><svg><use href="#i-import"/></svg><span>Import</span></button>
+      <button class="button primary" id="export-button" disabled><svg><use href="#i-export"/></svg><span>Export</span></button>
+    </div>
+    <input type="file" id="file-input" accept="audio/*,.mp3,.wav,.flac,.ogg,.oga,.opus,.m4a,.aac,.aif,.aiff,.wma,.webm,.mp4" hidden>
+  </header>
+  <main>
+    <div class="intro"><div><span class="eyebrow">AUDIO EDITOR</span><h1>Trim a recording.<br class="mobile-break"> Keep what matters.</h1></div><span class="privacy-badge"><svg><use href="#i-shield"/></svg>On your device. Always.</span></div>
+    <section class="editor panel" aria-label="Audio waveform editor">
+      <div class="editor-heading"><div class="file-info"><span class="file-dot"></span><div><h2 id="file-name">Untitled session</h2><p id="file-meta">Open WAV, MP3 or another audio file</p></div></div><button id="close-file" class="icon-button" aria-label="Close audio and clear session" title="Clear session" hidden><svg><use href="#i-close"/></svg></button></div>
+      <a class="button primary" hidden id="download-again">Download again</a>
+      <div class="wave-toolbar"><span id="session-status" class="save-status" role="status">Audio stays on this device</span><div class="wave-tools"><button id="undo" class="small-button" disabled title="Undo the last edit"><svg><use href="#i-undo"/></svg><span>Undo</span></button><button id="fit" class="small-button" disabled>Fit</button></div></div>
+      <div id="wave-view" class="wave-view" tabindex="-1" role="group" aria-label="Audio waveform; left and right arrow keys to seek">
+        <canvas id="waveform" aria-hidden="true"></canvas>
+        <div id="regions" class="regions"></div>
+        <div id="mark-line" hidden></div>
+        <div id="playhead" class="playhead" hidden><span></span></div>
+        <div id="empty-state" class="empty-state"><span class="empty-icon"><svg><use href="#i-wave"/></svg></span><h3>Start with a recording</h3><p>Your project saves in this browser. No uploads.</p><button id="empty-import" class="button primary">Choose an audio file<svg><use href="#i-chevron"/></svg></button><button id="demo-button" class="text-button">or explore with a demo</button><span class="format-note">MP3 · WAV · FLAC · M4A · OGG + more</span></div>
+      </div>
+      <div id="timeline" class="timeline" aria-hidden="true"></div>
+      <label class="sr-only" for="seek-control">Audio playhead in seconds</label><input class="sr-only" id="seek-control" type="range" min="0" max="0" step="0.001" value="0" disabled>
+      <div class="zoom-controls"><label>TIME <input id="time-zoom" type="range" min="0" max="7" step="0.01" value="0" disabled aria-label="Time zoom"><output id="time-zoom-value">1×</output></label><label>HEIGHT <input id="height-zoom" type="range" min="0.5" max="5" step="0.1" value="1" disabled aria-label="Waveform amplitude zoom"><output id="height-zoom-value">1×</output></label></div>
+      <div class="pan-row" id="pan-row" hidden><label for="pan">Visible section</label><input id="pan" type="range" min="0" max="1" step="0.00001" value="0" aria-label="Pan across audio"></div>
+      <div class="transport"><div class="time-display"><strong id="current-time">00:00.000</strong><span>/ <span id="duration">00:00.000</span></span></div><div class="transport-buttons"><button id="to-start" class="icon-button" aria-label="Return to start" disabled><svg><use href="#i-start"/></svg></button><button id="play" class="play-button" aria-label="Play" disabled><svg><use href="#i-play"/></svg></button><button id="add-cut" class="split-button" disabled><svg><use href="#i-cut"/></svg><span>Add cut</span></button><button id="to-end" class="icon-button" aria-label="Go to end" disabled><svg><use href="#i-end"/></svg></button></div><span id="output-duration" class="output-duration">Ready when you are</span></div>
+      <div class="quick-cut">
+        <p id="quick-hint">Tap the waveform, then <b>Add cut</b> to skip a short section. For a longer cut, mark the start, then tap where it should end.</p>
+        <div><button class="button secondary" id="mark-cut" disabled>Mark start</button>
+        <button class="text-button" id="cancel-mark" hidden>Cancel</button></div>
+      </div>
+      <div id="cut-editor" class="cut-editor" hidden><div class="cut-title"><span><span class="cut-dot"></span> REMOVED SECTION</span><select id="cut-select" aria-label="Select cut"></select><button id="remove-cut" class="text-button">Restore section</button></div><div class="cut-fields"><label>Start <span><input id="cut-start" type="number" min="0" step="0.001" aria-label="Cut start seconds">s</span></label><label>End <span><input id="cut-end" type="number" min="0" step="0.001" aria-label="Cut end seconds">s</span></label><label>Fade out <span><input id="cut-fade-out" type="number" min="0" max="500" step="1" aria-label="Fade out milliseconds">ms</span></label><label>Fade in <span><input id="cut-fade-in" type="number" min="0" max="500" step="1" aria-label="Fade in milliseconds">ms</span></label></div><p class="hint">Playback skips the shaded audio. Drag the bottom handles to adjust the cut. Drag the top diamonds for longer fades. Abrupt joins are smoothed automatically.</p><button class="button secondary" id="preview-cut">Listen to join</button></div>
+      <div id="export-choice" hidden>
+        <label for="export-format">Export as</label>
+        <select id="export-format">
+          <option value="mp3">MP3 · High quality VBR</option>
+          <option value="wav">WAV · 32-bit float</option>
+        </select>
+        <p class="hint">Edited MP3s are compressed again. Choose WAV to keep the edited sound without another lossy encode.</p>
+      </div>
+      <div class="editor-footer"><span><span class="status-dot"></span>Pinch to zoom · Drag to seek</span><span>Undo works for cuts and effects</span></div>
+    </section>
+    <div class="effects-heading"><h2>Optional effects</h2><button id="reset-effects" class="text-button">Reset effects</button></div>
+    <section class="panel effect noise" aria-labelledby="noise-title"><div class="effect-heading"><div class="effect-title"><span class="effect-icon"><svg><use href="#i-spark"/></svg></span><div><h2 id="noise-title">Noise reduction</h2><p>Reduce steady hiss or hum.</p></div></div><label class="toggle"><input id="noise-enabled" type="checkbox" aria-label="Enable noise reduction" disabled><span></span></label></div><div class="noise-layout"><div class="noise-sample"><span class="step-label">01 / CAPTURE THE NOISE</span><p>Select a section containing only background noise.</p><div class="sample-actions"><button class="button secondary" id="select-noise" disabled>Select section</button><button class="icon-button" id="play-noise" disabled aria-label="Play noise sample"><svg><use href="#i-play"/></svg></button><button class="button secondary" id="learn-noise" disabled>Reduce noise</button></div><div class="sample-range"><label>From <input id="noise-start" type="number" min="0" step="0.01" value="0" aria-label="Noise sample start seconds">s</label><span>—</span><label>To <input id="noise-end" type="number" min="0" step="0.01" value="0.5" aria-label="Noise sample end seconds">s</label></div><p id="noise-profile-status" class="hint">No noise profile yet</p></div><div class="noise-amount"><span class="step-label">02 / DIAL IT BACK</span><div class="amount-heading"><label for="noise-amount">Reduction amount</label><strong><output id="noise-amount-value">50</output><small>%</small></strong></div><input id="noise-amount" type="range" min="0" max="100" value="50"><div class="range-ends"><span>Natural</span><span>Maximum</span></div><p class="hint">Start gently to preserve the details.</p></div></div></section>
+    <section class="panel effect equalizer" aria-labelledby="eq-title"><div class="effect-heading"><div class="effect-title"><span class="effect-icon"><svg><use href="#i-eq"/></svg></span><div><h2 id="eq-title">Parametric EQ</h2><p>Adjust bass, mids and treble.</p></div></div><label class="toggle"><input id="eq-enabled" type="checkbox" aria-label="Enable equalizer" checked><span></span></label></div><div class="eq-chart-wrap"><svg id="eq-chart" viewBox="0 0 720 230" role="group" aria-label="Equalizer frequency response; drag band nodes to change frequency and gain"><g id="eq-grid"></g><path id="eq-fill"/><path id="eq-line"/><g id="eq-nodes"></g></svg></div><div class="eq-edit-controls"><label>Frequency <span><input id="eq-frequency" type="number" min="20" max="20000" step="1" value="80">Hz</span></label><label>Gain <span><input id="eq-gain" type="number" min="-18" max="18" step="0.1" value="0">dB</span></label><span id="selected-band-label" class="band-label">BAND 1 SELECTED</span></div><div class="q-controls" id="q-controls"></div><p class="hint eq-hint">Drag a node to adjust frequency and gain. Q controls the width of each band.</p></section>
+    <section class="panel effect compressor" aria-labelledby="compressor-title"><div class="effect-heading"><div class="effect-title"><span class="effect-icon"><svg><use href="#i-compress"/></svg></span><div><h2 id="compressor-title">Compressor</h2><p>Even out loud and quiet parts.</p></div></div><label class="toggle"><input id="compressor-enabled" type="checkbox" aria-label="Enable compressor"><span></span></label></div><div class="compressor-controls" id="compressor-controls"></div><div class="compressor-foot"><span class="hint">Gentle control for a more even sound.</span><span class="small-pill">LINKED STEREO</span></div></section>
+    <footer class="page-footer"><span class="footer-brand"><svg><use href="#i-wave"/></svg>AudioEdit</span><p>One project saves here on this device. Clear it before sharing this browser.</p><button id="clear-session" class="text-button" disabled>Clear session</button></footer>
+  </main>
+  <div id="notification" class="notification" role="status" aria-live="polite" hidden></div>
+  <dialog id="clear-dialog" aria-labelledby="clear-title" aria-describedby="clear-description"><span class="progress-icon"><svg><use href="#i-close"/></svg></span><h2 id="clear-title">Clear this session?</h2><p id="clear-description">This deletes the saved project from this browser, including audio, edits and undo history. Export your audio first if you want to keep your edits.</p><div class="dialog-actions"><button id="cancel-clear" class="button secondary" autofocus>Cancel</button><button id="confirm-clear" class="button primary">Clear session</button></div></dialog>
+  <dialog id="progress-dialog" aria-labelledby="progress-title"><span class="progress-icon"><svg><use href="#i-wave"/></svg></span><h2 id="progress-title">Preparing your audio</h2><p id="progress-text">Working entirely on your device.</p><progress id="progress-bar" max="100"></progress><span id="progress-detail">Larger files may take a moment.</span></dialog>
+</body>
+</html>
